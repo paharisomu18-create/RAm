@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cricket Player Registration</title>
+  <style>
+    :root{
+      --accent: #0b6efd;
+      --card:#ffffffcc;
+      --glass: rgba(255,255,255,0.08);
+      --bg1:#0f1723;
+      --bg2:#071328;
+    }
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, Arial, sans-serif;color:#0b1a2b}
+    body{
+      background: radial-gradient(circle at 10% 10%, #0b2a4a 0%, transparent 20%),
+                  linear-gradient(120deg,var(--bg1),var(--bg2));
+      display:flex;align-items:center;justify-content:center;padding:24px;
+    }
+    .container{width:100%;max-width:980px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:16px;box-shadow:0 10px 30px rgba(2,6,23,0.6);overflow:hidden;border:1px solid rgba(255,255,255,0.03);}
+    .grid{display:grid;grid-template-columns:1fr 420px;gap:0}
+    .left{padding:28px}
+    .right{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.06));padding:20px;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center}
+    h1{margin:0 0 10px 0;color:white;font-size:22px}
+    p.lead{margin:0 0 18px 0;color:#a9c5ea}
+
+    form{display:flex;flex-direction:column;gap:12px}
+    label{font-size:13px;color:#cfe0ff;margin-bottom:6px}
+    input[type=text],input[type=tel],select{padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:white}
+    .row{display:flex;gap:10px}
+    .row .col{flex:1}
+    .file-input{border:1px dashed rgba(255,255,255,0.06);padding:10px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));}
+    .btn{padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:600}
+    .btn-primary{background:var(--accent);color:white}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#e6f0ff}
+    .small{font-size:12px;color:#c1d9ff}
+    .hint{font-size:12px;color:#98bff1}
+    .success{color:#b7f5c6}
+    table{width:100%;border-collapse:collapse;color:white}
+    th,td{padding:8px;border-bottom:1px solid rgba(255,255,255,0.03);font-size:13px}
+    @media(max-width:900px){.grid{grid-template-columns:1fr}.right{order:-1}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="grid">
+      <div class="left">
+        <h1>Cricket Player Registration Form</h1>
+        <p class="lead">Fill in all required details carefully. Submit will only be active after successful payment.</p>
+
+        <form id="regForm" enctype="multipart/form-data">
+          <div>
+            <label>Player Name</label>
+            <input type="text" id="name" required />
+          </div>
+
+          <div>
+            <label>Address</label>
+            <input type="text" id="address" required />
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <label>Mobile Number</label>
+              <input type="tel" id="mobile" placeholder="10 digits" pattern="[0-9]{10}" required />
+            </div>
+            <div class="col">
+              <label>Age Group</label>
+              <select id="age" required>
+                <option value="">Select</option>
+                <option value="under18">Under 18</option>
+                <option value="18plus">18 / 18+</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label>Player Type</label>
+            <select id="ptype" required>
+              <option value="">Choose</option>
+              <option value="Batsman">Batsman</option>
+              <option value="Bowler">Bowler</option>
+              <option value="Allrounder">Allrounder</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Aadhar Photo (JPG/PNG)</label>
+            <div class="file-input"><input type="file" id="aadhar" accept="image/*" required /></div>
+          </div>
+
+          <div>
+            <label>Player Photo (Auction Photo)</label>
+            <div class="file-input"><input type="file" id="playerPhoto" accept="image/*" required /></div>
+          </div>
+
+          <div>
+            <label>Payment Screenshot (Mandatory)</label>
+            <div class="file-input"><input type="file" id="payScreenshot" accept="image/*" required /></div>
+            <div class="small hint">
+              UPI ID: <strong>sabujsen19@okicici</strong>  
+              — Pay ₹40 using UPI before submitting.
+            </div>
+          </div>
+
+          <div class="row" style="align-items:center">
+            <button type="button" id="upiBtn" class="btn btn-primary">Pay with UPI</button>
+            <button type="submit" id="submitBtn" class="btn btn-primary" disabled>Submit Registration</button>
+            <button type="button" id="clearBtn" class="btn btn-ghost">Clear</button>
+          </div>
+
+          <div id="msg" class="small"></div>
+        </form>
+
+        <hr style="border-color:rgba(255,255,255,0.03)"/>
+        <p class="small">Note: This demo version stores data in <strong>localStorage</strong>.  
+        You can connect it to Google Sheets or a backend server for real data saving.</p>
+
+      </div>
+
+      <div class="right">
+        <div style="width:100%;max-width:360px;text-align:center">
+          <h3 style="margin:0;color:white">Payment Instructions</h3>
+          <p class="small hint">UPI ID: <strong>sabujsen19@okicici</strong></p>
+          <p class="small">Click “Pay with UPI” — your mobile UPI app will open directly.  
+          After paying ₹40, take a screenshot and upload it above.  
+          Submit won’t work without payment proof.</p>
+
+          <hr style="border-color:rgba(255,255,255,0.03)"/>
+
+          <div style="text-align:left">
+            <h4 style="margin:6px 0;color:white">Admin Access</h4>
+            <p class="small">Admin page: <code>#admin</code></p>
+            <p class="small">Default password: <strong>admin123</strong></p>
+            <p class="small">Admin can view all entries, sorted by serial number, and export CSV.</p>
+            <a href="#admin" class="btn btn-primary" style="margin-top:6px">Go to Admin</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="adminPage" style="display:none;padding:18px;background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.55));color:white;">
+      <h2>Admin Panel</h2>
+      <div id="adminLogin">
+        <label>Password</label>
+        <input type="password" id="adminPass" />
+        <button id="adminLoginBtn" class="btn btn-primary">Login</button>
+      </div>
+      <div id="adminArea" style="display:none">
+        <div style="display:flex;gap:8px;align-items:center;margin:10px 0">
+          <button id="exportBtn" class="btn btn-primary">Export CSV</button>
+          <button id="clearAllBtn" class="btn btn-ghost">Clear All</button>
+        </div>
+        <div style="max-height:420px;overflow:auto">
+          <table id="regTable">
+            <thead>
+              <tr><th>Sr</th><th>Name</th><th>Mobile</th><th>Age</th><th>Type</th><th>Aadhar</th><th>Photo</th><th>Payment</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function(){
+  const UPI_ID = 'sabujsen19@okicici';
+  const ADMIN_PASS = localStorage.getItem('admin_pass') || 'admin123';
+
+  const regForm = document.getElementById('regForm');
+  const upiBtn = document.getElementById('upiBtn');
+  const submitBtn = document.getElementById('submitBtn');
+  const payScreenshot = document.getElementById('payScreenshot');
+  const msg = document.getElementById('msg');
+  const clearBtn = document.getElementById('clearBtn');
+
+  const adminPage = document.getElementById('adminPage');
+  const adminLoginBtn = document.getElementById('adminLoginBtn');
+  const adminPassInput = document.getElementById('adminPass');
+  const adminArea = document.getElementById('adminArea');
+  const regTableBody = document.querySelector('#regTable tbody');
+  const exportBtn = document.getElementById('exportBtn');
+  const clearAllBtn = document.getElementById('clearAllBtn');
+
+  function readRegs(){
+    const raw = localStorage.getItem('cricket_regs');
+    return raw ? JSON.parse(raw) : [];
+  }
+  function writeRegs(arr){ localStorage.setItem('cricket_regs', JSON.stringify(arr)); }
+
+  function toggleSubmit(){
+    submitBtn.disabled = !payScreenshot.files.length;
+  }
+  payScreenshot.addEventListener('change', toggleSubmit);
+
+  upiBtn.addEventListener('click', ()=>{
+    const payUrl = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent('Registration Fee')}&tn=${encodeURIComponent('Cricket Registration Fee')}&am=40`;
+    window.location.href = payUrl; // directly opens payment app
+  });
+
+  regForm.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    if(!payScreenshot.files.length){ alert('Payment screenshot required!'); return; }
+    const name = document.getElementById('name').value.trim();
+    const address = document.getElementById('address').value.trim();
+    const mobile = document.getElementById('mobile').value.trim();
+    const age = document.getElementById('age').value;
+    const ptype = document.getElementById('ptype').value;
+
+    const aFile = document.getElementById('aadhar').files[0];
+    const pFile = document.getElementById('playerPhoto').files[0];
+    const payFile = payScreenshot.files[0];
+    const reader = new FileReader();
+    reader.onload = function(){
+      const aData = reader.result;
+      const reader2 = new FileReader();
+      reader2.onload = function(){
+        const pData = reader2.result;
+        const reader3 = new FileReader();
+        reader3.onload = function(){
+          const payData = reader3.result;
+
+          const regs = readRegs();
+          const sr = regs.length + 1;
+          const entry = {sr,name,address,mobile,age,ptype,aadhar:aData,photo:pData,payment:payData,ts:new Date().toISOString()};
+          regs.push(entry);
+          writeRegs(regs);
+          msg.innerText = 'Registration successful! Your serial number: ' + sr;
+          regForm.reset();
+          toggleSubmit();
+        }
+        reader3.readAsDataURL(payFile);
+      }
+      reader2.readAsDataURL(pFile);
+    }
+    reader.readAsDataURL(aFile);
+  });
+
+  clearBtn.addEventListener('click', ()=>{ if(confirm('Reset form?')) regForm.reset(); toggleSubmit(); });
+
+  function openAdmin(){ adminPage.style.display = 'block'; }
+  function checkHash(){ if(location.hash === '#admin'){ openAdmin(); adminPage.scrollIntoView({behavior:'smooth'}); } else { adminPage.style.display = 'none'; } }
+  window.addEventListener('hashchange', checkHash);
+  checkHash();
+
+  adminLoginBtn.addEventListener('click', ()=>{
+    const v = adminPassInput.value;
+    const real = localStorage.getItem('admin_pass') || 'admin123';
+    if(v === real){ adminArea.style.display = 'block'; document.getElementById('adminLogin').style.display = 'none'; renderTable(); }
+    else alert('Incorrect password.');
+  });
+
+  function renderTable(){
+    const regs = readRegs();
+    regTableBody.innerHTML = '';
+    regs.forEach(r=>{
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${r.sr}</td><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.mobile)}</td><td>${escapeHtml(r.age)}</td><td>${escapeHtml(r.ptype)}</td><td><a href="${r.aadhar}" target="_blank">aadhar</a></td><td><a href="${r.photo}" target="_blank">photo</a></td><td><a href="${r.payment}" target="_blank">payment</a></td>`;
+      regTableBody.appendChild(tr);
+    });
+  }
+
+  exportBtn.addEventListener('click', ()=>{
+    const regs = readRegs();
+    if(!regs.length){ alert('No records found'); return; }
+    let csv = 'Sr,Name,Mobile,Age,Type,Timestamp\n';
+    regs.forEach(r=>{ csv += `${r.sr},"${r.name}",${r.mobile},${r.age},${r.ptype},${r.ts}\n`; });
+    const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'registrations.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  });
+
+  clearAllBtn.addEventListener('click', ()=>{ if(confirm('Delete all registrations?')){ localStorage.removeItem('cricket_regs'); renderTable(); alert('All records cleared'); }});
+
+  function escapeHtml(s){ return (s+'').replace(/[&<>\"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'\"'}[c])); }
+
+  window.CRICKET_REGISTRATION = { setAdminPass: p=>{ localStorage.setItem('admin_pass', p); alert('Admin password changed to: ' + p); } };
+})();
+</script>
+</body>
+</html>
